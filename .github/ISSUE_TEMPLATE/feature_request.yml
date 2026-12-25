@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a new capability or API improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API or behavior you have in mind, keeping backward compatibility in mind.
+    validations:
+      required: true

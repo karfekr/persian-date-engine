@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality & Package (${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22", "24", "26"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm run format:check
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Run tests with coverage
+        run: pnpm run test:coverage
+
+      - name: Build package
+        run: pnpm run build
+
+      - name: Verify package integrity
+        run: pnpm run check:package
+
+      - name: Test packed tarball in isolated consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARBALL="$(npm pack --pack-destination /tmp | tail -n 1)"
+          TMP_CONSUMER="$(mktemp -d)"
+          trap 'rm -rf "$TMP_CONSUMER" "/tmp/$TARBALL"' EXIT
+          cd "$TMP_CONSUMER"
+          npm init -y > /dev/null
+          npm install "/tmp/$TARBALL" --no-audit --no-fund
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import { format, parse, validate } from "@karfekr/date-engine";
+            assert.equal(format("jYYYY-jMM-jDD", { jy: 1404, jm: 1, jd: 1 }), "1404-01-01");
+            assert.deepEqual(parse("jYYYY-jMM-jDD", "1404-01-01"), { jy: 1404, jm: 1, jd: 1 });
+            assert.equal(validate("jYYYY-jMM-jDD").valid, true);
+          '
+          node -e '
+            const assert = require("node:assert/strict");
+            const { format, parse } = require("@karfekr/date-engine");
+            assert.equal(format("Journal/[jYYYY]", { jy: 1404 }, { mode: "bracketed" }), "Journal/1404");
+            assert.deepEqual(parse("jMMMM jYYYY", "فروردین 1404", { locale: "fa" }), { jm: 1, jy: 1404 });
+          '
+
+  commitlint:
+    name: Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate PR commit messages
+        run: pnpm exec commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
