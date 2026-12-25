@@ -4,171 +4,117 @@
 
 </div>
 
-# @karfekr/date-engine
+<div dir="rtl">
 
-یک کتابخانه بدون وابستگی زمان اجرا (zero-dependency) برای TypeScript و JavaScript جهت تجزیه، اعتبارسنجی، کامپایل، قالب‌بندی و پارس کردن الگوهای تقویم شمسی (جلالی) و میلادی.
+# <span dir="ltr">persian-date-engine</span>
 
-این بسته از افزونه [Persian Calendar](https://github.com/karfekr/obsidian-persian-calendar) ساخته حسین ملک‌نژاد و مشارکت‌کنندگان استخراج شده است (مشاهده [Persian Calendar #164](https://github.com/karfekr/obsidian-persian-calendar/pull/164)، منطبق با کامیت `9ee6d5d`). منطق تبدیل تقویم و تنظیمات شماره هفته همچنان بر عهده فراخواننده است.
+کتابخانه‌ای سبک و بدون وابستگی برای قالب‌بندی، تجزیه و اعتبارسنجی الگوهای تاریخ و زمان شمسی و میلادی در جاوااسکریپت و تایپ‌اسکریپت.
 
-## ویژگی‌ها
+## نحوه نصب
 
-- **بدون وابستگی زمان اجرا** — قابل استفاده در Node.js، مرورگر، Electron/Obsidian، Deno و Bun.
-- **خروجی دوگانه ESM و CommonJS** — شامل فایل‌های کامپایل‌شده `.js`، `.cjs`، `.d.ts` و `.d.cts` با پشتیبانی از tree-shaking (`sideEffects: false`).
-- **دو حالت الگو** — حالت `standard` (متن ثابت درون `[براکت]` مشابه Moment.js، مناسب نام فایل) و حالت `bracketed` (تنها توکن‌های درون `[براکت]` ارزیابی می‌شوند، مناسب مسیر پوشه‌ها).
-- **توکن‌های نام دوزبانه** — قالب‌بندی و پارس کردن نام ماه‌ها، فصل‌ها، روزهای هفته و نشانگرهای قبل‌ازظهر/بعدازظهر در دو زبان انگلیسی (`en`) و فارسی (`fa`).
-- **اعتبارسنجی الگو** — شناسایی الگوی خالی، توکن ناشناخته، توکن‌های عددی مجاور مبهم، فیلدهای تکراری و قوانین اعتبارسنجی توکن‌های سفارشی.
-- **کش محدود با الگوریتم LRU** — نگهداری حداکثر ۵۰۰ الگوی کامپایل‌شده بر اساس زبان، حالت و متن الگو همراه با ابطال خودکار هنگام تغییر توکن‌های سفارشی.
-- **رابط ساده برای توکن‌های سفارشی** — ثبت و حذف توکن‌های سفارشی با توابع `registerToken` و `unregisterToken`.
+</div>
 
-## پیش‌نیازها
-
-- نسخه Node.js برابر با `>=22.18.0`
-- باندلرهای مدرن یا نسخه Node.js دارای پشتیبانی از `exports` (با `moduleResolution` روی `node16`، `nodenext` یا `bundler`)
-
-## نصب
+<div dir="ltr">
 
 ```sh
-pnpm add @karfekr/date-engine
+npm install persian-date-engine
 ```
 
-یا با npm:
+</div>
 
-```sh
-npm install @karfekr/date-engine
-```
+<div dir="rtl">
 
-> **توجه:** تا پیش از انتشار نخستین نسخه در npm توسط نگه‌دارندگان، می‌توانید بسته را مستقیماً از یک کامیت مشخص در GitHub نصب کنید:
->
-> ```sh
-> pnpm add "git+https://github.com/karfekr/persian-date-engine.git#<commit-sha>"
-> ```
+## نحوه استفاده
 
-## شروع سریع
+</div>
+
+<div dir="ltr">
 
 ```ts
-import { format, parse, validate } from "@karfekr/date-engine";
+import { format, parse } from "persian-date-engine";
 
-const date = { jy: 1404, jm: 1, jd: 1, hour: 15, minute: 30 };
+const nowruz = { jy: 1404, jm: 1, jd: 1, hour: 15, minute: 30 };
 
-format("jYYYY-jMM-jDD", date);
-// "1404-01-01"
+format("jYYYY-jMM-jDD hh:mm A", nowruz); // "1404-01-01 03:30 PM"
+format("jMMMM jYYYY", nowruz, { locale: "fa" }); // "فروردین 1404"
+format("Journal/[jYYYY]/Daily", nowruz, { mode: "bracketed" }); // "Journal/1404/Daily"
 
-format("Journal/[jYYYY]/Daily", date, { mode: "bracketed" });
-// "Journal/1404/Daily"
+parse("jYYYY-jMM-jDD", "1404-01-01"); // { jy: 1404, jm: 1, jd: 1 }
+parse("h:mm A", "3:30 PM"); // { hour: 15, minute: 30 }
+```
 
-format("jMMMM jYYYY", date, { locale: "fa" });
-// "فروردین 1404"
+</div>
 
-format("jYYYY-jMM-jDD hh:mm A", date);
-// "1404-01-01 03:30 PM"
+<div dir="rtl">
 
-parse("jYYYY-jMM-jDD", "1404-01-01");
-// { jy: 1404, jm: 1, jd: 1 }
+## اعتبارسنجی الگو
 
-parse("jMMMM jYYYY", "فروردین 1404", { locale: "fa" });
-// { jm: 1, jy: 1404 }
+پیش از ذخیره یا اجرای الگوهای ورودی کاربر، <code dir="ltr">validate()</code> را صدا بزنید. این تابع خطاها (الگوی خالی، توکن ناشناخته و خطای سفارشی) و هشدارها (توکن‌های عددی چسبیده به هم بدون جداکننده و فیلدهای تکراری) را برمی‌گرداند.
 
-parse("h:mm A", "3:30 PM");
-// { hour: 15, minute: 30 }
+</div>
+
+<div dir="ltr">
+
+```ts
+import { validate } from "persian-date-engine";
 
 validate("jYYYY-jMM-jDD");
 // { valid: true, errors: [] }
+
+validate("jYYYYjMM");
+// { valid: true, errors: [{ type: "ambiguous-adjacent-numeric", severity: "warning", ... }] }
+
+validate("jYYYY-XXXX");
+// { valid: false, errors: [{ type: "unknown-token", severity: "error", token: "XXXX", ... }] }
+
+validate("Journal/[jYYYY]/Daily", { mode: "bracketed" });
+// { valid: true, errors: [] }
 ```
 
-## توکن‌های پشتیبانی‌شده
+</div>
 
-| خانواده | توکن            | فیلد ورودی | نمونه خروجی (`en` / `fa`)         |
-| ------- | --------------- | ---------- | --------------------------------- |
-| جلالی    | `jYYYY`         | `jy`       | `1404`                            |
-| جلالی    | `jYY`           | `jy`       | `04` (سال دورقمی؛ غیرقابل بازگشت) |
-| جلالی    | `jMMMM`         | `jm`       | `Farvardin` / `فروردین`           |
-| جلالی    | `jMMM`          | `jm`       | `Far` / `فروردین`                 |
-| جلالی    | `jMM`           | `jm`       | `01`                              |
-| جلالی    | `jM`            | `jm`       | `1`                               |
-| جلالی    | `jDD`           | `jd`       | `05`                              |
-| جلالی    | `jD`            | `jd`       | `5`                               |
-| جلالی    | `jQQQQ`         | `season`   | `Spring` / `بهار`                 |
-| جلالی    | `jQQ`           | `season`   | `01`                              |
-| جلالی    | `jQ`            | `season`   | `1`                               |
-| میلادی   | `YYYY`          | `gy`       | `2025`                            |
-| میلادی   | `YY`            | `gy`       | `25` (سال دورقمی؛ غیرقابل بازگشت) |
-| میلادی   | `MMMM`          | `gm`       | `March` / `مارس`                  |
-| میلادی   | `MMM`           | `gm`       | `Mar` / `مارس`                    |
-| میلادی   | `MM`            | `gm`       | `03`                              |
-| میلادی   | `M`             | `gm`       | `3`                               |
-| میلادی   | `DD`            | `gd`       | `21`                              |
-| میلادی   | `D`             | `gd`       | `21`                              |
-| میلادی   | `DDDD` / `dddd` | `dow`      | `Saturday` / `شنبه`               |
-| هفته    | `ww`            | `week`     | `01`                              |
-| هفته    | `w`             | `week`     | `1`                               |
-| زمان    | `HH`            | `hour`     | `00` تا `23` (۲۴ ساعته با صفر)    |
-| زمان    | `H`             | `hour`     | `0` تا `23`                       |
-| زمان    | `hh`            | `hour`     | `01` تا `12` (۱۲ ساعته با صفر)    |
-| زمان    | `h`             | `hour`     | `1` تا `12`                       |
-| زمان    | `mm`            | `minute`   | `00` تا `59` (با صفر)             |
-| زمان    | `m`             | `minute`   | `0` تا `59`                       |
-| زمان    | `ss`            | `second`   | `00` تا `59` (با صفر)             |
-| زمان    | `s`             | `second`   | `0` تا `59`                       |
-| زمان    | `A`             | `hour`     | `AM` / `PM` (`ق.ظ` / `ب.ظ`)       |
-| زمان    | `a`             | `hour`     | `am` / `pm` (`ق.ظ` / `ب.ظ`)       |
+<div dir="rtl">
 
-## حالت‌های الگو
+## توکن‌ها
 
-- **`"standard"` (پیش‌فرض)** — تمام توکن‌های شناخته‌شده در کل رشته ارزیابی می‌شوند، به‌جز بخش‌هایی که درون `[براکت]` قرار دارند (برای مثال `"[Daily] jYYYY-jMM-jDD"` ← `"Daily 1404-01-01"`). از آنجا که توکن‌های تک‌حرفی (`H`، `h`، `m`، `s`، `A`، `a`، `M`، `D`، `w`) در هر جای بیرون از براکت تطبیق داده می‌شوند، واژه‌های ثابت انگلیسی را درون `[براکت]` قرار دهید (مثلاً `"[Journal]/jYYYY/[Daily]"`) یا از حالت `"bracketed"` استفاده کنید.
-- **`"bracketed"`** — متن بیرون از `[براکت]` همیشه به‌عنوان متن ثابت در نظر گرفته می‌شود و فقط توکن‌های درون براکت ارزیابی می‌شوند (برای مثال `"Journal/[jYYYY]/Daily"` ← `"Journal/1404/Daily"`).
+</div>
 
-## مرجع API عمومی
+<div dir="rtl" align="center">
 
-### توابع اصلی
+| خانواده |                          توکن‌ها                           |             فیلد              |                                          نمونه (<span dir="ltr"><code>en</code> / <code>fa</code></span>)                                          |
+| :-----: | :-------------------------------------------------------: | :---------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: |
+|  جلالی   | <code dir="ltr">jYYYY</code>، <code dir="ltr">jYY</code>  |   <code dir="ltr">jy</code>   |                                               <code dir="ltr">1404</code>، <code dir="ltr">04</code>                                               |
+|  جلالی   | <code dir="ltr">jMMMM</code>، <code dir="ltr">jMMM</code> |   <code dir="ltr">jm</code>   |                          <span dir="ltr"><code>Farvardin</code>, <code>Far</code> / <code dir="rtl">فروردین</code></span>                          |
+|  جلالی   |   <code dir="ltr">jMM</code>، <code dir="ltr">jM</code>   |   <code dir="ltr">jm</code>   |                                                <code dir="ltr">01</code>، <code dir="ltr">1</code>                                                 |
+|  جلالی   |   <code dir="ltr">jDD</code>، <code dir="ltr">jD</code>   |   <code dir="ltr">jd</code>   |                                                <code dir="ltr">05</code>، <code dir="ltr">5</code>                                                 |
+|  جلالی   |               <code dir="ltr">jQQQQ</code>                | <code dir="ltr">season</code> |                                      <span dir="ltr"><code>Spring</code> / <code dir="rtl">بهار</code></span>                                      |
+|  جلالی   |   <code dir="ltr">jQQ</code>، <code dir="ltr">jQ</code>   | <code dir="ltr">season</code> |                                                <code dir="ltr">01</code>، <code dir="ltr">1</code>                                                 |
+|  میلادی  |  <code dir="ltr">YYYY</code>، <code dir="ltr">YY</code>   |   <code dir="ltr">gy</code>   |                                               <code dir="ltr">2025</code>، <code dir="ltr">25</code>                                               |
+|  میلادی  |  <code dir="ltr">MMMM</code>، <code dir="ltr">MMM</code>  |   <code dir="ltr">gm</code>   |                             <span dir="ltr"><code>March</code>, <code>Mar</code> / <code dir="rtl">مارس</code></span>                              |
+|  میلادی  |    <code dir="ltr">MM</code>، <code dir="ltr">M</code>    |   <code dir="ltr">gm</code>   |                                                <code dir="ltr">03</code>، <code dir="ltr">3</code>                                                 |
+|  میلادی  |    <code dir="ltr">DD</code>، <code dir="ltr">D</code>    |   <code dir="ltr">gd</code>   |                                                <code dir="ltr">21</code>، <code dir="ltr">21</code>                                                |
+|  میلادی  | <code dir="ltr">DDDD</code>، <code dir="ltr">dddd</code>  |  <code dir="ltr">dow</code>   |                                     <span dir="ltr"><code>Saturday</code> / <code dir="rtl">شنبه</code></span>                                     |
+|  هفته   |    <code dir="ltr">ww</code>، <code dir="ltr">w</code>    |  <code dir="ltr">week</code>  |                                                <code dir="ltr">01</code>، <code dir="ltr">1</code>                                                 |
+|  زمان   |    <code dir="ltr">HH</code>، <code dir="ltr">H</code>    |  <code dir="ltr">hour</code>  |                   <span dir="ltr"><code>00</code>–<code>23</code></span>، <span dir="ltr"><code>0</code>–<code>23</code></span>                    |
+|  زمان   |    <code dir="ltr">hh</code>، <code dir="ltr">h</code>    |  <code dir="ltr">hour</code>  |                   <span dir="ltr"><code>01</code>–<code>12</code></span>، <span dir="ltr"><code>1</code>–<code>12</code></span>                    |
+|  زمان   |    <code dir="ltr">mm</code>، <code dir="ltr">m</code>    | <code dir="ltr">minute</code> |                   <span dir="ltr"><code>00</code>–<code>59</code></span>، <span dir="ltr"><code>0</code>–<code>59</code></span>                    |
+|  زمان   |    <code dir="ltr">ss</code>، <code dir="ltr">s</code>    | <code dir="ltr">second</code> |                   <span dir="ltr"><code>00</code>–<code>59</code></span>، <span dir="ltr"><code>0</code>–<code>59</code></span>                    |
+|  زمان   |    <code dir="ltr">A</code>، <code dir="ltr">a</code>     |  <code dir="ltr">hour</code>  | <span dir="ltr"><code>AM</code>/<code>PM</code>, <code>am</code>/<code>pm</code> / <span dir="rtl"><code>ق.ظ</code>/<code>ب.ظ</code></span></span> |
 
-تمام توابع الگو یک شیء تنظیمات اختیاری با نوع قوی (`{ mode?: "standard" | "bracketed", locale?: "en" | "fa" }`) می‌پذیرند:
+</div>
 
-- `format(pattern, context, options?): string`
-  الگو را با مقادیر `context` قالب‌بندی می‌کند. اگر مقدار مورد نیاز وجود نداشته باشد، متناهی نباشد یا نامعتبر باشد، خطای `FormatError` (دارای ویژگی‌های `.pattern` و `.token`) پرتاب می‌شود.
-- `parse(pattern, input, options?): DateContext | null`
-  رشته `input` را با یک عبارت منظم کاملاً مهارشده (anchored) بر اساس `pattern` پارس می‌کند. یک شیء جزئی `DateContext` یا در صورت عدم تطابق مقدار `null` برمی‌گرداند.
-- `validate(pattern, options?): ValidationResult`
-  شیء `{ valid, errors }` را برمی‌گرداند. خطاهای بحرانی شامل `"empty-pattern"`، `"unknown-token"` و خطاهای سفارشی (`"custom"`) و هشدارها شامل `"ambiguous-adjacent-numeric"`، `"duplicate-field"` یا هشدارهای سفارشی هستند.
-- `compile(pattern, options?): CompiledPattern`
-  الگو را توکن‌بندی و کامپایل کرده و در کش داخلی ذخیره می‌کند.
-- `clearCache(): void`
-  کش الگوهای کامپایل‌شده را پاک می‌کند.
-- `getCacheSize(): number`
-  تعداد الگوهای فعلی موجود در کش را برمی‌گرداند (حداکثر ۵۰۰ مورد با جایگزینی LRU).
-- `tokenize(pattern, options?): PatternSegment[]`
-  الگو را با استفاده از توکن‌های ثبت‌شده به بخش‌های متن ثابت و توکن تقسیم می‌کند.
+<div dir="rtl">
 
-### توکن‌های سفارشی، خطاها و دیکشنری‌ها
+## افزودن توکن سفارشی
 
-- `registerToken(definition: CustomTokenDefinition): void`
-  یک توکن سفارشی را برای استفاده در `format`، `parse`، `validate`، `compile` و `tokenize` ثبت می‌کند و کش الگوهای مرتبط را به‌صورت خودکار باطل می‌نماید.
-- `unregisterToken(token: string): boolean`
-  یک توکن سفارشی ثبت‌شده را حذف می‌کند و کش الگوهای مرتبط را باطل می‌نماید. در صورت تلاش برای حذف توکن‌های داخلی، خطا پرتاب می‌شود.
-- `FormatError`
-  خطای پرتاب‌شده توسط `format()` هنگام نبود، نامتناهی بودن یا نامعتبر بودن مقدار مورد نیاز.
-- `JALALI_MONTHS`، `GREGORIAN_MONTHS`، `SEASONS` و `WEEKDAYS`
-  دیکشنری‌های فقط‌خواندنی برای زبان‌های `en` و `fa`.
+با <code dir="ltr">registerToken()</code> می‌توانید توکن خودتان را به <code dir="ltr">format</code>، <code dir="ltr">parse</code>، <code dir="ltr">validate</code>، <code dir="ltr">compile</code> و <code dir="ltr">tokenize</code> اضافه کنید. مقدار <code dir="ltr">match</code> می‌تواند رشته، <code dir="ltr">RegExp</code> یا تابعی از جنس <code dir="ltr">(locale) =&gt; string | RegExp</code> باشد؛ فقط گروه گیرنده (<code dir="ltr">(...)</code>) نگذارید و اگر به گروه‌بندی نیاز دارید از <code dir="ltr">(?:...)</code> استفاده کنید. کش الگوهای مرتبط خودبه‌خود به‌روز می‌شود.
 
-### زیرمسیرهای بسته
+</div>
 
-افزون بر `@karfekr/date-engine`، زیرمسیرهای زیر برای هر دو فرمت ESM و CommonJS صادر می‌شوند:
-
-- `@karfekr/date-engine/compiler`
-- `@karfekr/date-engine/errors`
-- `@karfekr/date-engine/formatter`
-- `@karfekr/date-engine/names`
-- `@karfekr/date-engine/parser`
-- `@karfekr/date-engine/tokenizer`
-- `@karfekr/date-engine/tokens`
-- `@karfekr/date-engine/types` (فقط نوع‌های TypeScript)
-- `@karfekr/date-engine/validator`
-
-## توکن‌های سفارشی
-
-برای تعریف توکن سفارشی کافی است `token`، `field`، `match` (رشته، `RegExp` یا تابعی بر اساس زبان بدون گروه گیرنده)، `format`، `parse` و در صورت نیاز `validate` یا `numeric` را مشخص کنید:
+<div dir="ltr">
 
 ```ts
-import { format, parse, registerToken, unregisterToken, validate } from "@karfekr/date-engine";
+import { format, parse, registerToken, unregisterToken, validate } from "persian-date-engine";
 
 registerToken({
   token: "q",
@@ -189,52 +135,52 @@ registerToken({
 
 format("jYYYY-[Q]q", { jy: 1404, quarter: 2 }); // "1404-Q2"
 parse("jYYYY-[Q]q", "1404-Q2"); // { jy: 1404, quarter: 2 }
-validate("q"); // { valid: false, errors: [{ type: "custom", severity: "error", ... }] }
+validate("q").valid; // false
 
 unregisterToken("q");
 ```
 
-## توسعه
+</div>
 
-از Node.js نسخه `>=22.18.0` و `pnpm` (تعیین‌شده در فیلد `packageManager` فایل `package.json`) استفاده کنید.
+<div dir="rtl">
 
-```sh
-pnpm install --frozen-lockfile
-pnpm run check
-```
+## معرفی توابع
 
-اسکریپت‌های پرکاربرد:
+</div>
 
-| اسکریپت                  | توضیح                                                        |
-| ------------------------ | ------------------------------------------------------------ |
-| `pnpm run dev`           | ساخت مجدد خروجی‌ها در حالت watch                              |
-| `pnpm run build`         | تولید خروجی‌های ESM، CJS و `.d.ts`/`.d.cts` در مسیر `dist/`   |
-| `pnpm run clean`         | حذف پوشه‌های `dist/` و `coverage/`                            |
-| `pnpm run format`        | قالب‌بندی فایل‌ها با `oxfmt`                                   |
-| `pnpm run format:check`  | بررسی قالب‌بندی با `oxfmt`                                    |
-| `pnpm run lint`          | بررسی کد با `oxlint` (شامل تحلیل نوع و type-check)           |
-| `pnpm run lint:fix`      | اصلاح خودکار خطاهای قابل‌اصلاح `oxlint`                         |
-| `pnpm run typecheck`     | بررسی نوع‌ها در `tsconfig.build.json` و `tsconfig.json`       |
-| `pnpm test`              | اجرای تست‌های واحد با Vitest                                  |
-| `pnpm run test:watch`    | اجرای Vitest در حالت watch                                   |
-| `pnpm run test:coverage` | اجرای تست‌ها همراه با بررسی آستانه پوشش کد                    |
-| `pnpm run check:package` | اعتبارسنجی بسته با `publint`، `attw` و بررسی محتویات tarball |
-| `pnpm run check`         | اجرای کامل دروازه کیفیت پروژه                                |
+<div dir="rtl" align="center">
 
-هوک‌های Git به‌صورت خودکار هنگام اجرای `pnpm install` از طریق `simple-git-hooks` نصب می‌شوند (`pre-commit` بررسی تعارض merge، اسرار احتمالی، صحت JSON و `nano-staged` را اجرا می‌کند؛ `commit-msg` با `commitlint` پیام کامیت را بررسی می‌کند؛ و `pre-push` دستور `pnpm run check` را اجرا می‌کند).
+|                                                                     خروجی                                                                      |                                                                        توضیح                                                                        |
+| :--------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                                           <code dir="ltr">format(pattern, context, options?)</code>                                            | مقادیر <code dir="ltr">context</code> را بر اساس الگو به رشته تبدیل می‌کند؛ در نبود یا نامعتبر بودن مقدار، <code dir="ltr">FormatError</code> می‌دهد. |
+|                                             <code dir="ltr">parse(pattern, input, options?)</code>                                             | کل رشته <code dir="ltr">input</code> را با الگو تطبیق می‌دهد و یک <code dir="ltr">DateContext</code> جزئی یا <code dir="ltr">null</code> برمی‌گرداند. |
+|                                               <code dir="ltr">validate(pattern, options?)</code>                                               |                   شیء <code dir="ltr">{ valid, errors }</code> را برمی‌گرداند. فقط گزینه <code dir="ltr">{ mode }</code> می‌پذیرد.                    |
+|                                               <code dir="ltr">compile(pattern, options?)</code>                                                |                       یک <code dir="ltr">CompiledPattern</code> کش‌شده برمی‌گرداند (حداکثر ۵۰۰ الگو؛ قدیمی‌ترین مورد حذف می‌شود).                       |
+|                                               <code dir="ltr">tokenize(pattern, options?)</code>                                               |                            الگو را به بخش‌های متن ثابت و توکن می‌شکند. فقط گزینه <code dir="ltr">{ mode }</code> می‌پذیرد.                             |
+|                                 <span dir="ltr"><code>clearCache()</code> / <code>getCacheSize()</code></span>                                 |                                            کش الگوهای کامپایل‌شده را پاک می‌کند یا اندازه‌اش را برمی‌گرداند.                                            |
+|                                                <code dir="ltr">registerToken(definition)</code>                                                |                                                  یک توکن سفارشی را در تمام عملیات موتور ثبت می‌کند.                                                  |
+|                                                 <code dir="ltr">unregisterToken(token)</code>                                                  |                   یک توکن سفارشی را حذف می‌کند (در صورت حذف <code dir="ltr">true</code> و اگر نباشد <code dir="ltr">false</code>).                   |
+|                                                       <code dir="ltr">FormatError</code>                                                       |                                کلاس خطا با ویژگی‌های <code dir="ltr">.pattern</code> و <code dir="ltr">.token</code>.                                 |
+| <code dir="ltr">JALALI_MONTHS</code>، <code dir="ltr">GREGORIAN_MONTHS</code>، <code dir="ltr">SEASONS</code>، <code dir="ltr">WEEKDAYS</code> |                             دیکشنری‌های فقط‌خواندنی نام‌ها برای <code dir="ltr">"en"</code> و <code dir="ltr">"fa"</code>.                             |
 
-## مشارکت
+</div>
 
-برای راهنمای پیام‌های کامیت، تست‌نویسی و ثبت درخواست ادغام (Pull Request)، فایل [CONTRIBUTING.md](CONTRIBUTING.md) را مطالعه کنید.
+<div dir="rtl">
 
-## امنیت
+## مشارکت و حمایت
 
-برای گزارش آسیب‌پذیری‌های امنیتی، فایل [SECURITY.md](SECURITY.md) را مشاهده کنید.
+شما می‌توانید از ادامه‌ی توسعه‌ی این پروژه با روش‌های زیر حمایت کنید:
 
-## تاریخچه تغییرات
+- مشارکت مستقیم در توسعه‌ی پروژه
+- افزودن مناسبت‌های جدید از طریق <span dir="ltr">Issue</span> یا <span dir="ltr">Pull Request</span>
+- گزارش باگ‌ها یا پیشنهاد قابلیت‌های جدید
+- دنبال کردن وب‌سایت و کانال‌های تلگرام کرفکر
 
-تاریخچه نسخه‌ها در فایل [CHANGELOG.md](CHANGELOG.md) ثبت شده است.
+</div>
 
-## مجوز
+<div dir="ltr" align="center">
 
-تحت مجوز [GPL-3.0-only](LICENSE) منتشر شده است.
+[![Website](https://img.shields.io/badge/Website-karfekr.ir-orange)](https://karfekr.ir)
+[![Telegram Channel](https://img.shields.io/endpoint?color=neon&label=Karfekr&style=flat-square&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fkarfekr)](https://t.me/karfekr)
+
+</div>
