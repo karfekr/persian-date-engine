@@ -1,8 +1,8 @@
-import { GREGORIAN_MONTHS_NAME, WEEKDAYS_NAME } from "../names";
-import type { TTokenDefinition } from "../types";
+import { GREGORIAN_MONTHS, WEEKDAYS } from "../names";
+import type { TokenDefinition } from "../types";
 import { createNameToken, createNumericToken } from "./tokenFactories";
 
-export const gregorianTokens: TTokenDefinition[] = [
+export const gregorianTokens: TokenDefinition[] = [
 	createNumericToken({ token: "YYYY", family: "gregorian", field: "gy", digits: 4, pad: true }),
 	createNumericToken({
 		token: "YY",
@@ -17,13 +17,13 @@ export const gregorianTokens: TTokenDefinition[] = [
 		token: "MMMM",
 		family: "gregorian",
 		field: "gm",
-		namesByLocale: GREGORIAN_MONTHS_NAME,
+		namesByLocale: GREGORIAN_MONTHS,
 	}),
 	createNameToken({
 		token: "MMM",
 		family: "gregorian",
 		field: "gm",
-		namesByLocale: GREGORIAN_MONTHS_NAME,
+		namesByLocale: GREGORIAN_MONTHS,
 		abbreviate: true,
 	}),
 
@@ -37,6 +37,12 @@ export const gregorianTokens: TTokenDefinition[] = [
 		token: "DDDD",
 		family: "gregorian",
 		field: "dow",
-		namesByLocale: WEEKDAYS_NAME,
+		namesByLocale: WEEKDAYS,
+	}),
+	createNameToken({
+		token: "dddd",
+		family: "gregorian",
+		field: "dow",
+		namesByLocale: WEEKDAYS,
 	}),
 ];

@@ -1,7 +1,7 @@
-import type { TTokenDefinition } from "../types";
+import type { TokenDefinition } from "../types";
 import { createNumericToken } from "./tokenFactories";
 
-export const weekTokens: TTokenDefinition[] = [
+export const weekTokens: TokenDefinition[] = [
 	createNumericToken({
 		token: "ww",
 		family: "between",

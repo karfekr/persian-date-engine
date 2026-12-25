@@ -1,8 +1,8 @@
-import type { TTokenDefinition } from "@karfekr/date-engine/types";
-import { defaultTokenRegistry } from "@karfekr/date-engine/tokens";
-import { TokenRegistry } from "@karfekr/date-engine/tokens/registry";
+import type { TokenDefinition } from "@karfekr/date-engine/types";
+import { tokenRegistry } from "../src/tokens/defaultRegistry";
+import { TokenRegistry } from "../src/tokens/registry";
 
-function fakeToken(token: string): TTokenDefinition {
+function fakeToken(token: string): TokenDefinition {
 	return {
 		token,
 		family: "gregorian",
@@ -29,6 +29,21 @@ describe("TokenRegistry", () => {
 		expect(() => registry.register(fakeToken("XX"))).toThrow(/already registered/i);
 	});
 
+	it("unregisters tokens and notifies change listeners", () => {
+		const registry = new TokenRegistry();
+		const events: string[] = [];
+		const unsubscribe = registry.onChange((token) => events.push(token));
+
+		registry.register(fakeToken("XX"));
+		expect(registry.unregister("XX")).toBe(true);
+		expect(registry.unregister("XX")).toBe(false);
+		expect(events).toEqual(["XX", "XX"]);
+
+		unsubscribe();
+		registry.register(fakeToken("YY"));
+		expect(events).toEqual(["XX", "XX"]);
+	});
+
 	it("sorts keys longest-first, recomputing after new registrations", () => {
 		const registry = new TokenRegistry();
 		registry.register(fakeToken("A"));
@@ -41,12 +56,28 @@ describe("TokenRegistry", () => {
 		expect(registry.sortedByLengthDesc()[0]).toBe("AAAAA");
 	});
 
-	it("default registry has no duplicate keys across gregorian/jalali sets", () => {
-		const keys = defaultTokenRegistry.all().map((t) => t.token);
+	it("throws when registering an empty token key", () => {
+		const registry = new TokenRegistry();
+		expect(() => registry.register(fakeToken(""))).toThrow(/non-empty/i);
+	});
+
+	it("returns a defensive copy from sortedByLengthDesc", () => {
+		const registry = new TokenRegistry();
+		registry.register(fakeToken("A"));
+		registry.register(fakeToken("BB"));
+
+		const keys = registry.sortedByLengthDesc();
+		keys.pop();
+
+		expect(registry.sortedByLengthDesc()).toEqual(["BB", "A"]);
+	});
+
+	it("default registry has no duplicate keys across gregorian/jalali/week/time sets", () => {
+		const keys = tokenRegistry.all().map((t) => t.token);
 		expect(new Set(keys).size).toBe(keys.length);
 	});
 
-	it("default registry includes every token family from the spec", () => {
+	it("default registry includes every built-in token from the spec", () => {
 		const expected = [
 			"YYYY",
 			"YY",
@@ -56,6 +87,8 @@ describe("TokenRegistry", () => {
 			"MMMM",
 			"D",
 			"DD",
+			"DDDD",
+			"dddd",
 			"jYYYY",
 			"jYY",
 			"jM",
@@ -64,12 +97,20 @@ describe("TokenRegistry", () => {
 			"jMMMM",
 			"jD",
 			"jDD",
+			"H",
+			"HH",
+			"h",
+			"hh",
+			"m",
+			"mm",
+			"s",
+			"ss",
+			"A",
+			"a",
 		];
 
 		for (const token of expected) {
-			expect(defaultTokenRegistry.has(token), `expected token "${token}" to be registered`).toBe(
-				true,
-			);
+			expect(tokenRegistry.has(token), `expected token "${token}" to be registered`).toBe(true);
 		}
 	});
 });

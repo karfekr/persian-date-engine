@@ -1,6 +1,7 @@
-import type { TLocale } from "./types";
+import type { Locale } from "./types";
 
-export const SEASONS_NAME: Record<TLocale, Record<number, string>> = {
+/** Season names keyed by locale and 1-based season number (1–4). */
+export const SEASONS: Readonly<Record<Locale, Readonly<Record<number, string>>>> = {
 	fa: {
 		1: "بهار",
 		2: "تابستان",
@@ -13,9 +14,10 @@ export const SEASONS_NAME: Record<TLocale, Record<number, string>> = {
 		3: "Autumn",
 		4: "Winter",
 	},
-} as const;
+};
 
-export const JALALI_MONTHS_NAME: Record<TLocale, Record<number, string>> = {
+/** Jalali month names keyed by locale and 1-based month number (1–12). */
+export const JALALI_MONTHS: Readonly<Record<Locale, Readonly<Record<number, string>>>> = {
 	fa: {
 		1: "فروردین",
 		2: "اردیبهشت",
@@ -44,9 +46,10 @@ export const JALALI_MONTHS_NAME: Record<TLocale, Record<number, string>> = {
 		11: "Bahman",
 		12: "Esfand",
 	},
-} as const;
+};
 
-export const GREGORIAN_MONTHS_NAME: Record<TLocale, Record<number, string>> = {
+/** Gregorian month names keyed by locale and 1-based month number (1–12). */
+export const GREGORIAN_MONTHS: Readonly<Record<Locale, Readonly<Record<number, string>>>> = {
 	fa: {
 		1: "ژانویه",
 		2: "فوریه",
@@ -75,9 +78,10 @@ export const GREGORIAN_MONTHS_NAME: Record<TLocale, Record<number, string>> = {
 		11: "November",
 		12: "December",
 	},
-} as const;
+};
 
-export const WEEKDAYS_NAME: Record<TLocale, Record<number, string>> = {
+/** Weekday names keyed by locale and 1-based weekday number (1 = Saturday … 7 = Friday). */
+export const WEEKDAYS: Readonly<Record<Locale, Readonly<Record<number, string>>>> = {
 	fa: {
 		1: "شنبه",
 		2: "یکشنبه",
@@ -96,4 +100,4 @@ export const WEEKDAYS_NAME: Record<TLocale, Record<number, string>> = {
 		6: "Thursday",
 		7: "Friday",
 	},
-} as const;
+};

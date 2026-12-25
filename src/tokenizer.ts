@@ -1,12 +1,19 @@
-import type { TPatternMode, TPatternSegment } from "./types";
+import type { PatternSegment, TokenizeOptions } from "./types";
+import { tokenRegistry } from "./tokens/defaultRegistry";
 import type { TokenRegistry } from "./tokens/registry";
 import { escapeRegex } from "./utils";
 
-function tokenizeTokensOnly(text: string, registry: TokenRegistry): TPatternSegment[] {
-	const tokenAlternation = registry.sortedByLengthDesc().map(escapeRegex).join("|");
-	const regex = new RegExp(tokenAlternation, "g");
+function buildTokenAlternation(registry: TokenRegistry): string {
+	return registry.sortedByLengthDesc().map(escapeRegex).join("|");
+}
 
-	const segments: TPatternSegment[] = [];
+function scanPattern(
+	text: string,
+	regex: RegExp,
+	registry: TokenRegistry,
+	allowBrackets: boolean,
+): PatternSegment[] {
+	const segments: PatternSegment[] = [];
 	let lastIndex = 0;
 
 	for (const match of text.matchAll(regex)) {
@@ -17,12 +24,18 @@ function tokenizeTokensOnly(text: string, registry: TokenRegistry): TPatternSegm
 			segments.push({ type: "literal", value: text.slice(lastIndex, index) });
 		}
 
-		const token = registry.get(matched);
-		if (!token) {
-			throw new Error(`Unknown token: ${matched}`);
+		if (allowBrackets && matched.startsWith("[")) {
+			const value = matched.slice(1, -1);
+			if (value) segments.push({ type: "literal", value, escaped: true });
+		} else {
+			const token = registry.get(matched);
+			if (!token) {
+				throw new Error(`Unknown token: ${matched}`);
+			}
+
+			segments.push({ type: "token", token });
 		}
 
-		segments.push({ type: "token", token });
 		lastIndex = index + matched.length;
 	}
 
@@ -33,9 +46,25 @@ function tokenizeTokensOnly(text: string, registry: TokenRegistry): TPatternSegm
 	return segments;
 }
 
-function tokenizeBracketed(pattern: string, registry: TokenRegistry): TPatternSegment[] {
+function tokenizeTokensOnly(
+	text: string,
+	registry: TokenRegistry,
+	tokenAlternation: string,
+): PatternSegment[] {
+	if (!tokenAlternation) {
+		return text ? [{ type: "literal", value: text }] : [];
+	}
+
+	return scanPattern(text, new RegExp(tokenAlternation, "g"), registry, false);
+}
+
+function tokenizeBracketed(
+	pattern: string,
+	registry: TokenRegistry,
+	tokenAlternation: string,
+): PatternSegment[] {
 	const bracketRegex = /\[[^\]]*\]/g;
-	const segments: TPatternSegment[] = [];
+	const segments: PatternSegment[] = [];
 	let lastIndex = 0;
 
 	for (const match of pattern.matchAll(bracketRegex)) {
@@ -48,7 +77,7 @@ function tokenizeBracketed(pattern: string, registry: TokenRegistry): TPatternSe
 
 		const inner = text.slice(1, -1);
 		if (inner) {
-			segments.push(...tokenizeTokensOnly(inner, registry));
+			segments.push(...tokenizeTokensOnly(inner, registry, tokenAlternation));
 		}
 
 		lastIndex = index + text.length;
@@ -61,47 +90,23 @@ function tokenizeBracketed(pattern: string, registry: TokenRegistry): TPatternSe
 	return segments;
 }
 
-export function tokenize(
+export function tokenizeWithRegistry(
 	pattern: string,
 	registry: TokenRegistry,
-	mode: TPatternMode = "standard",
-): TPatternSegment[] {
+	options: TokenizeOptions = {},
+): PatternSegment[] {
+	const mode = options.mode ?? "standard";
+	const tokenAlternation = buildTokenAlternation(registry);
+
 	if (mode === "bracketed") {
-		return tokenizeBracketed(pattern, registry);
+		return tokenizeBracketed(pattern, registry, tokenAlternation);
 	}
 
-	const tokenAlternation = registry.sortedByLengthDesc().map(escapeRegex).join("|");
-	const regex = new RegExp(`\\[[^\\]]*\\]|${tokenAlternation}`, "g");
+	const regexSource = tokenAlternation ? `\\[[^\\]]*\\]|${tokenAlternation}` : "\\[[^\\]]*\\]";
+	return scanPattern(pattern, new RegExp(regexSource, "g"), registry, true);
+}
 
-	const segments: TPatternSegment[] = [];
-	let lastIndex = 0;
-
-	for (const match of pattern.matchAll(regex)) {
-		const text = match[0];
-		const index = match.index;
-
-		if (index > lastIndex) {
-			segments.push({ type: "literal", value: pattern.slice(lastIndex, index) });
-		}
-
-		if (text.startsWith("[")) {
-			const value = text.slice(1, -1);
-			if (value) segments.push({ type: "literal", value, escaped: true });
-		} else {
-			const token = registry.get(text);
-			if (!token) {
-				throw new Error(`Unknown token: ${text}`);
-			}
-
-			segments.push({ type: "token", token });
-		}
-
-		lastIndex = index + text.length;
-	}
-
-	if (lastIndex < pattern.length) {
-		segments.push({ type: "literal", value: pattern.slice(lastIndex) });
-	}
-
-	return segments;
+/** Splits a pattern into literal and token segments using registered tokens. */
+export function tokenize(pattern: string, options: TokenizeOptions = {}): PatternSegment[] {
+	return tokenizeWithRegistry(pattern, tokenRegistry, options);
 }

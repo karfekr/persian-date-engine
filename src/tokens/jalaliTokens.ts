@@ -1,9 +1,8 @@
-import { JALALI_MONTHS_NAME, SEASONS_NAME } from "../names";
-
-import type { TTokenDefinition } from "../types";
+import { JALALI_MONTHS, SEASONS } from "../names";
+import type { TokenDefinition } from "../types";
 import { createNameToken, createNumericToken } from "./tokenFactories";
 
-export const jalaliTokens: TTokenDefinition[] = [
+export const jalaliTokens: TokenDefinition[] = [
 	createNumericToken({ token: "jYYYY", family: "jalali", field: "jy", digits: 4, pad: true }),
 	createNumericToken({
 		token: "jYY",
@@ -18,13 +17,13 @@ export const jalaliTokens: TTokenDefinition[] = [
 		token: "jMMMM",
 		family: "jalali",
 		field: "jm",
-		namesByLocale: JALALI_MONTHS_NAME,
+		namesByLocale: JALALI_MONTHS,
 	}),
 	createNameToken({
 		token: "jMMM",
 		family: "jalali",
 		field: "jm",
-		namesByLocale: JALALI_MONTHS_NAME,
+		namesByLocale: JALALI_MONTHS,
 		abbreviate: true,
 	}),
 	createNumericToken({ token: "jMM", family: "jalali", field: "jm", digits: 2, pad: true }),
@@ -37,7 +36,7 @@ export const jalaliTokens: TTokenDefinition[] = [
 		token: "jQQQQ",
 		family: "jalali",
 		field: "season",
-		namesByLocale: SEASONS_NAME,
+		namesByLocale: SEASONS,
 	}),
 	createNumericToken({ token: "jQQ", family: "jalali", field: "season", digits: 2, pad: true }),
 	createNumericToken({ token: "jQ", family: "jalali", field: "season", digits: 1, pad: false }),
