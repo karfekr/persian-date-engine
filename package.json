@@ -1,6 +1,6 @@
 {
 	"name": "persian-date-engine",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Persian (Jalali) and Gregorian calendar token parsing, validation, and formatting engine",
 	"keywords": [
 		"calendar",
