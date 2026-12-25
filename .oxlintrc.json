@@ -1,0 +1,49 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"options": {
+		"typeAware": true,
+		"typeCheck": true
+	},
+	"plugins": ["typescript", "import", "unicorn", "oxc"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error",
+		"perf": "warn"
+	},
+	"env": {
+		"es2022": true
+	},
+	"ignorePatterns": ["dist", "coverage", "node_modules"],
+	"rules": {
+		"eqeqeq": "error",
+		"no-var": "error",
+		"prefer-const": "error",
+		"import/no-cycle": "error",
+		"typescript/consistent-type-imports": ["error", { "prefer": "type-imports" }],
+		"typescript/no-explicit-any": "error",
+		"unicorn/no-array-sort": "off",
+		"unicorn/no-null": "off"
+	},
+	"overrides": [
+		{
+			"files": ["tests/**/*.ts"],
+			"plugins": ["vitest"],
+			"globals": {
+				"describe": "readonly",
+				"it": "readonly",
+				"expect": "readonly",
+				"beforeEach": "readonly",
+				"afterEach": "readonly",
+				"beforeAll": "readonly",
+				"afterAll": "readonly",
+				"vi": "readonly"
+			}
+		},
+		{
+			"files": ["scripts/**/*.mjs"],
+			"env": {
+				"node": true
+			}
+		}
+	]
+}

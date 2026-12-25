@@ -1,0 +1,4 @@
+{
+	"*.{ts,mts,cts,js,mjs,cjs}": ["oxlint --fix", "oxfmt --write"],
+	"*.{json,jsonc,yml,yaml,md}": ["oxfmt --write"]
+}

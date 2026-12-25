@@ -1,27 +1,177 @@
 {
 	"name": "@karfekr/date-engine",
 	"version": "1.0.0",
-	"description": "Persian Calendar token parsing, validation and formatting for TypeScript bundlers",
+	"description": "Persian (Jalali) and Gregorian calendar token parsing, validation, and formatting engine",
+	"keywords": [
+		"calendar",
+		"date",
+		"date-format",
+		"date-parse",
+		"jalali",
+		"persian",
+		"shamsi",
+		"tokenizer",
+		"typescript"
+	],
+	"homepage": "https://github.com/karfekr/persian-date-engine#readme",
+	"bugs": {
+		"url": "https://github.com/karfekr/persian-date-engine/issues"
+	},
 	"license": "GPL-3.0-only",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/HamidRezaAshkiyan/persian-date-engine.git"
+		"url": "git+https://github.com/karfekr/persian-date-engine.git"
 	},
 	"files": [
-		"src"
+		"dist"
 	],
 	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
 	"exports": {
-		".": "./src/index.ts",
-		"./*": "./src/*.ts",
-		"./tokens": "./src/tokens/index.ts"
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./compiler": {
+			"import": {
+				"types": "./dist/compiler.d.ts",
+				"default": "./dist/compiler.js"
+			},
+			"require": {
+				"types": "./dist/compiler.d.cts",
+				"default": "./dist/compiler.cjs"
+			}
+		},
+		"./errors": {
+			"import": {
+				"types": "./dist/errors.d.ts",
+				"default": "./dist/errors.js"
+			},
+			"require": {
+				"types": "./dist/errors.d.cts",
+				"default": "./dist/errors.cjs"
+			}
+		},
+		"./formatter": {
+			"import": {
+				"types": "./dist/formatter.d.ts",
+				"default": "./dist/formatter.js"
+			},
+			"require": {
+				"types": "./dist/formatter.d.cts",
+				"default": "./dist/formatter.cjs"
+			}
+		},
+		"./names": {
+			"import": {
+				"types": "./dist/names.d.ts",
+				"default": "./dist/names.js"
+			},
+			"require": {
+				"types": "./dist/names.d.cts",
+				"default": "./dist/names.cjs"
+			}
+		},
+		"./parser": {
+			"import": {
+				"types": "./dist/parser.d.ts",
+				"default": "./dist/parser.js"
+			},
+			"require": {
+				"types": "./dist/parser.d.cts",
+				"default": "./dist/parser.cjs"
+			}
+		},
+		"./tokenizer": {
+			"import": {
+				"types": "./dist/tokenizer.d.ts",
+				"default": "./dist/tokenizer.js"
+			},
+			"require": {
+				"types": "./dist/tokenizer.d.cts",
+				"default": "./dist/tokenizer.cjs"
+			}
+		},
+		"./tokens": {
+			"import": {
+				"types": "./dist/tokens/index.d.ts",
+				"default": "./dist/tokens/index.js"
+			},
+			"require": {
+				"types": "./dist/tokens/index.d.cts",
+				"default": "./dist/tokens/index.cjs"
+			}
+		},
+		"./types": {
+			"import": {
+				"types": "./dist/types.d.ts"
+			},
+			"require": {
+				"types": "./dist/types.d.cts"
+			}
+		},
+		"./validator": {
+			"import": {
+				"types": "./dist/validator.d.ts",
+				"default": "./dist/validator.js"
+			},
+			"require": {
+				"types": "./dist/validator.d.cts",
+				"default": "./dist/validator.cjs"
+			}
+		}
+	},
+	"publishConfig": {
+		"access": "public"
 	},
 	"scripts": {
-		"test": "vitest run --globals",
-		"typecheck": "tsc --noEmit"
+		"dev": "tsdown --watch",
+		"build": "tsdown",
+		"clean": "node scripts/clean.mjs",
+		"lint": "oxlint",
+		"lint:fix": "oxlint --fix",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.json --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"check:package": "publint && attw --pack . --profile node16 && node scripts/verify-pack.mjs",
+		"check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:coverage && pnpm run build && pnpm run check:package",
+		"prepack": "pnpm run build",
+		"prepare": "node scripts/prepare-hooks.mjs"
 	},
 	"devDependencies": {
+		"@arethetypeswrong/cli": "0.18.6",
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
+		"@vitest/coverage-v8": "5.1.2",
+		"nano-staged": "1.0.2",
+		"oxfmt": "0.84.0",
+		"oxlint": "1.99.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"publint": "0.3.25",
+		"simple-git-hooks": "2.14.0",
+		"tsdown": "0.23.12",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2"
-	}
+	},
+	"simple-git-hooks": {
+		"pre-commit": "node scripts/pre-commit-checks.mjs && node ./node_modules/nano-staged/lib/bin.js",
+		"commit-msg": "node ./node_modules/@commitlint/cli/cli.js --edit \"$1\"",
+		"pre-push": "pnpm run check"
+	},
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"packageManager": "pnpm@12.8.1"
 }

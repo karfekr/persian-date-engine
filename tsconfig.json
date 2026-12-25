@@ -1,12 +1,29 @@
 {
-  "compilerOptions": {
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "target": "ES2022",
-    "strict": true,
-    "verbatimModuleSyntax": true,
-    "types": ["vitest/globals"],
-    "skipLibCheck": true
-  },
-  "include": ["src", "tests"]
+	"compilerOptions": {
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"target": "ES2022",
+		"strict": true,
+		"verbatimModuleSyntax": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"types": ["vitest/globals"],
+		"paths": {
+			"@karfekr/date-engine": ["./src/index.ts"],
+			"@karfekr/date-engine/compiler": ["./src/compiler.ts"],
+			"@karfekr/date-engine/errors": ["./src/errors.ts"],
+			"@karfekr/date-engine/formatter": ["./src/formatter.ts"],
+			"@karfekr/date-engine/names": ["./src/names.ts"],
+			"@karfekr/date-engine/parser": ["./src/parser.ts"],
+			"@karfekr/date-engine/tokenizer": ["./src/tokenizer.ts"],
+			"@karfekr/date-engine/tokens": ["./src/tokens/index.ts"],
+			"@karfekr/date-engine/types": ["./src/types.ts"],
+			"@karfekr/date-engine/validator": ["./src/validator.ts"]
+		}
+	},
+	"include": ["src", "tests", "tsdown.config.ts"]
 }
