@@ -9,13 +9,11 @@ permissions:
   contents: read
 
 jobs:
-  publish:
-    name: Verify & Publish to npm
+  verify:
+    name: Verify Release Tag
     runs-on: ubuntu-latest
-    environment: npm
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -28,7 +26,6 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
-          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -47,12 +44,9 @@ jobs:
       - name: Run full quality gate
         run: pnpm run check
 
-      - name: Publish to npm with provenance
-        run: npm publish --provenance --access public
-
   github-release:
     name: Create GitHub Release
-    needs: publish
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: write
