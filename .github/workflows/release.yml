@@ -9,11 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify Release Tag
+  publish:
+    name: Verify & Publish to npm
     runs-on: ubuntu-latest
+    environment: npm
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -26,6 +28,7 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -43,3 +46,32 @@ jobs:
 
       - name: Run full quality gate
         run: pnpm run check
+
+      - name: Publish to npm with provenance
+        run: npm publish --provenance --access public
+
+  github-release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub Release if missing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub Release for tag $TAG already exists; skipping."
+            exit 0
+          fi
+
+          if [[ "$TAG" == *-* ]]; then
+            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag --prerelease
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag --latest
+          fi
