@@ -1,6 +1,6 @@
-import { clearCache } from "@karfekr/date-engine/compiler";
-import { format } from "@karfekr/date-engine/formatter";
-import { parse } from "@karfekr/date-engine/parser";
+import { clearCache } from "persian-date-engine/compiler";
+import { format } from "persian-date-engine/formatter";
+import { parse } from "persian-date-engine/parser";
 
 const legacyDaily = (year: number, month: number, day: number) =>
 	`${year}-${month.toString().padStart(2, "0")}-${day.toString().padStart(2, "0")}`;

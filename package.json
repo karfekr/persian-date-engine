@@ -1,5 +1,5 @@
 {
-	"name": "@karfekr/date-engine",
+	"name": "persian-date-engine",
 	"version": "1.0.0",
 	"description": "Persian (Jalali) and Gregorian calendar token parsing, validation, and formatting engine",
 	"keywords": [

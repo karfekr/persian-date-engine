@@ -1,4 +1,4 @@
-import type { TokenDefinition } from "@karfekr/date-engine/types";
+import type { TokenDefinition } from "persian-date-engine/types";
 import { tokenRegistry } from "../src/tokens/defaultRegistry";
 import { TokenRegistry } from "../src/tokens/registry";
 

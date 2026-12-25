@@ -13,7 +13,7 @@ import {
 	unregisterToken,
 	validate,
 	WEEKDAYS,
-} from "@karfekr/date-engine";
+} from "persian-date-engine";
 
 describe("public API surface", () => {
 	it("exports all documented runtime functions, classes, and constants", () => {

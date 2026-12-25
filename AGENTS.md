@@ -2,7 +2,7 @@
 
 ## Overview
 
-`@karfekr/date-engine` is a zero-dependency TypeScript library for Persian (Jalali) and Gregorian calendar pattern tokenization, validation, compilation, formatting, and parsing. License: `GPL-3.0-only`.
+`persian-date-engine` is a zero-dependency TypeScript library for Persian (Jalali) and Gregorian calendar pattern tokenization, validation, compilation, formatting, and parsing. License: `GPL-3.0-only`.
 
 ## Commands
 

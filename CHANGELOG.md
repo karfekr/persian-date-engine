@@ -41,4 +41,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Initial extraction of `@karfekr/date-engine` from [obsidian-persian-calendar](https://github.com/karfekr/obsidian-persian-calendar) (`9ee6d5d`, PR #164) with standalone Vitest tests.
+- Initial extraction of `persian-date-engine` from [obsidian-persian-calendar](https://github.com/karfekr/obsidian-persian-calendar) (`9ee6d5d`, PR #164) with standalone Vitest tests.

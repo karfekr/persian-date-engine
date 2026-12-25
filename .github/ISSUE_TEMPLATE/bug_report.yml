@@ -23,6 +23,6 @@ body:
     attributes:
       label: Environment
       description: Package version, Node.js version, and bundler/runtime.
-      placeholder: "@karfekr/date-engine@1.0.0, Node.js 24, esbuild"
+      placeholder: "persian-date-engine@1.0.0, Node.js 24, esbuild"
     validations:
       required: true

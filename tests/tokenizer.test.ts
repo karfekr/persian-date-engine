@@ -1,5 +1,5 @@
-import type { PatternSegment } from "@karfekr/date-engine/types";
-import { tokenize } from "@karfekr/date-engine/tokenizer";
+import type { PatternSegment } from "persian-date-engine/types";
+import { tokenize } from "persian-date-engine/tokenizer";
 import { TokenRegistry } from "../src/tokens/registry";
 import { tokenizeWithRegistry } from "../src/tokenizer";
 

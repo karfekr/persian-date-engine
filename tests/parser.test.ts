@@ -1,5 +1,5 @@
-import { clearCache } from "@karfekr/date-engine/compiler";
-import { parse } from "@karfekr/date-engine/parser";
+import { clearCache } from "persian-date-engine/compiler";
+import { parse } from "persian-date-engine/parser";
 
 beforeEach(() => {
 	clearCache();

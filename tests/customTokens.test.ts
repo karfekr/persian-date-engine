@@ -9,7 +9,7 @@ import {
 	tokenize,
 	unregisterToken,
 	validate,
-} from "@karfekr/date-engine";
+} from "persian-date-engine";
 
 beforeEach(() => {
 	clearCache();

@@ -67,14 +67,14 @@ jobs:
           npm install "/tmp/$TARBALL" --no-audit --no-fund
           node --input-type=module -e '
             import assert from "node:assert/strict";
-            import { format, parse, validate } from "@karfekr/date-engine";
+            import { format, parse, validate } from "persian-date-engine";
             assert.equal(format("jYYYY-jMM-jDD", { jy: 1404, jm: 1, jd: 1 }), "1404-01-01");
             assert.deepEqual(parse("jYYYY-jMM-jDD", "1404-01-01"), { jy: 1404, jm: 1, jd: 1 });
             assert.equal(validate("jYYYY-jMM-jDD").valid, true);
           '
           node -e '
             const assert = require("node:assert/strict");
-            const { format, parse } = require("@karfekr/date-engine");
+            const { format, parse } = require("persian-date-engine");
             assert.equal(format("Journal/[jYYYY]", { jy: 1404 }, { mode: "bracketed" }), "Journal/1404");
             assert.deepEqual(parse("jMMMM jYYYY", "فروردین 1404", { locale: "fa" }), { jm: 1, jy: 1404 });
           '

@@ -1,6 +1,6 @@
-import { clearCache } from "@karfekr/date-engine/compiler";
-import { FormatError } from "@karfekr/date-engine/errors";
-import { format } from "@karfekr/date-engine/formatter";
+import { clearCache } from "persian-date-engine/compiler";
+import { FormatError } from "persian-date-engine/errors";
+import { format } from "persian-date-engine/formatter";
 
 beforeEach(() => {
 	clearCache();

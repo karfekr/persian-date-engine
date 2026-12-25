@@ -1,4 +1,4 @@
-import { validate } from "@karfekr/date-engine/validator";
+import { validate } from "persian-date-engine/validator";
 
 describe("validate - fatal errors", () => {
 	it("flags an empty pattern as invalid", () => {

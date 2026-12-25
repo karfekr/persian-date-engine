@@ -4,15 +4,15 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{
-				find: /^@karfekr\/date-engine$/,
+				find: /^persian-date-engine$/,
 				replacement: new URL("./src/index.ts", import.meta.url).href,
 			},
 			{
-				find: /^@karfekr\/date-engine\/tokens$/,
+				find: /^persian-date-engine\/tokens$/,
 				replacement: new URL("./src/tokens/index.ts", import.meta.url).href,
 			},
 			{
-				find: /^@karfekr\/date-engine\/(.+)$/,
+				find: /^persian-date-engine\/(.+)$/,
 				replacement: new URL("./src/", import.meta.url).href + "$1.ts",
 			},
 		],

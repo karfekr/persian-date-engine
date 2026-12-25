@@ -1,9 +1,9 @@
-import { clearCache, compile, getCacheSize } from "@karfekr/date-engine/compiler";
-import { FormatError } from "@karfekr/date-engine/errors";
-import { format } from "@karfekr/date-engine/formatter";
-import { parse } from "@karfekr/date-engine/parser";
-import { tokenize } from "@karfekr/date-engine/tokenizer";
-import { validate } from "@karfekr/date-engine/validator";
+import { clearCache, compile, getCacheSize } from "persian-date-engine/compiler";
+import { FormatError } from "persian-date-engine/errors";
+import { format } from "persian-date-engine/formatter";
+import { parse } from "persian-date-engine/parser";
+import { tokenize } from "persian-date-engine/tokenizer";
+import { validate } from "persian-date-engine/validator";
 import { createNameToken, createNumericToken } from "../src/tokens/tokenFactories";
 
 beforeEach(() => {

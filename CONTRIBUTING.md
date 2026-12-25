@@ -1,4 +1,4 @@
-# Contributing to @karfekr/date-engine
+# Contributing to persian-date-engine
 
 Thank you for your interest in contributing. This guide covers the local development workflow, commit standards, and pull request requirements.
 

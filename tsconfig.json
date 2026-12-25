@@ -13,16 +13,16 @@
 		"noEmit": true,
 		"types": ["vitest/globals"],
 		"paths": {
-			"@karfekr/date-engine": ["./src/index.ts"],
-			"@karfekr/date-engine/compiler": ["./src/compiler.ts"],
-			"@karfekr/date-engine/errors": ["./src/errors.ts"],
-			"@karfekr/date-engine/formatter": ["./src/formatter.ts"],
-			"@karfekr/date-engine/names": ["./src/names.ts"],
-			"@karfekr/date-engine/parser": ["./src/parser.ts"],
-			"@karfekr/date-engine/tokenizer": ["./src/tokenizer.ts"],
-			"@karfekr/date-engine/tokens": ["./src/tokens/index.ts"],
-			"@karfekr/date-engine/types": ["./src/types.ts"],
-			"@karfekr/date-engine/validator": ["./src/validator.ts"]
+			"persian-date-engine": ["./src/index.ts"],
+			"persian-date-engine/compiler": ["./src/compiler.ts"],
+			"persian-date-engine/errors": ["./src/errors.ts"],
+			"persian-date-engine/formatter": ["./src/formatter.ts"],
+			"persian-date-engine/names": ["./src/names.ts"],
+			"persian-date-engine/parser": ["./src/parser.ts"],
+			"persian-date-engine/tokenizer": ["./src/tokenizer.ts"],
+			"persian-date-engine/tokens": ["./src/tokens/index.ts"],
+			"persian-date-engine/types": ["./src/types.ts"],
+			"persian-date-engine/validator": ["./src/validator.ts"]
 		}
 	},
 	"include": ["src", "tests", "tsdown.config.ts"]
