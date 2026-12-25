@@ -8,9 +8,11 @@
 
 # <span dir="ltr">persian-date-engine</span>
 
-کتابخانه‌ای سبک و بدون وابستگی برای قالب‌بندی، تجزیه و اعتبارسنجی الگوهای تاریخ و زمان شمسی و میلادی در جاوااسکریپت و تایپ‌اسکریپت.
+کتابخانه‌ای سبک و بدون وابستگی برای قالب‌بندی، تجزیه و اعتبارسنجی الگوهای تاریخ و زمان شمسی و میلادی در جاوااسکریپت و تایپ‌اسکریپت. تبدیل تقویم و بررسی صحت روزهای ماه بر عهده برنامه شماست.
 
 ## نحوه نصب
+
+به <span dir="ltr">Node.js</span> نسخه <code dir="ltr">&gt;=22.18.0</code> نیاز دارد و با فرمت‌های <span dir="ltr">ESM</span> و <span dir="ltr">CommonJS</span> همراه با تعاریف <span dir="ltr">TypeScript</span> ارائه می‌شود (<code dir="ltr">sideEffects: false</code>).
 
 </div>
 
@@ -26,6 +28,11 @@ npm install persian-date-engine
 
 ## نحوه استفاده
 
+همه توابع الگو یک شیء تنظیمات اختیاری می‌پذیرند: <code dir="ltr">{ mode?: "standard" | "bracketed", locale?: "en" | "fa" }</code> (پیش‌فرض: <code dir="ltr">mode: "standard"</code> و <code dir="ltr">locale: "en"</code>).
+
+- **حالت <code dir="ltr">"standard"</code> (پیش‌فرض):** توکن‌ها همه‌جا به‌جز درون <code dir="ltr">[براکت]</code> پردازش می‌شوند. واژه‌های انگلیسی ثابت را درون براکت بگذارید تا حرف‌هایی مثل <code dir="ltr">a</code>، <code dir="ltr">A</code>، <code dir="ltr">D</code>، <code dir="ltr">M</code>، <code dir="ltr">H</code>، <code dir="ltr">h</code>، <code dir="ltr">m</code>، <code dir="ltr">s</code> یا <code dir="ltr">w</code> توکن گرفته نشوند (مثلاً <code dir="ltr">"[Journal]/jYYYY/[Daily]"</code>).
+- **حالت <code dir="ltr">"bracketed"</code>:** متن بیرون از <code dir="ltr">[براکت]</code> ثابت می‌ماند و فقط توکن‌های داخل براکت پردازش می‌شوند (مناسب مسیر پوشه‌ها).
+
 </div>
 
 <div dir="ltr">
@@ -40,7 +47,9 @@ format("jMMMM jYYYY", nowruz, { locale: "fa" }); // "فروردین 1404"
 format("Journal/[jYYYY]/Daily", nowruz, { mode: "bracketed" }); // "Journal/1404/Daily"
 
 parse("jYYYY-jMM-jDD", "1404-01-01"); // { jy: 1404, jm: 1, jd: 1 }
+parse("jMMMM jYYYY", "فروردین 1404", { locale: "fa" }); // { jm: 1, jy: 1404 }
 parse("h:mm A", "3:30 PM"); // { hour: 15, minute: 30 }
+parse("h:mm A", "3:30 ب.ظ", { locale: "fa" }); // { hour: 15, minute: 30 }
 ```
 
 </div>
@@ -105,6 +114,9 @@ validate("Journal/[jYYYY]/Daily", { mode: "bracketed" });
 
 <div dir="rtl">
 
+- توکن‌های زمان بازه معتبر را در <code dir="ltr">format</code> و <code dir="ltr">parse</code> بررسی می‌کنند و ترکیب متناقض ساعت ۲۴ساعته با نشانگر (مثل <code dir="ltr">14:30 AM</code>) در <code dir="ltr">parse</code> مقدار <code dir="ltr">null</code> برمی‌گرداند.
+- توکن‌های تاریخ محدوده تقویمی را بررسی نمی‌کنند و سال‌های دورقمی (<code dir="ltr">jYY</code>، <code dir="ltr">YY</code>) اطلاعات قرن را نگه نمی‌دارند.
+
 ## افزودن توکن سفارشی
 
 با <code dir="ltr">registerToken()</code> می‌توانید توکن خودتان را به <code dir="ltr">format</code>، <code dir="ltr">parse</code>، <code dir="ltr">validate</code>، <code dir="ltr">compile</code> و <code dir="ltr">tokenize</code> اضافه کنید. مقدار <code dir="ltr">match</code> می‌تواند رشته، <code dir="ltr">RegExp</code> یا تابعی از جنس <code dir="ltr">(locale) =&gt; string | RegExp</code> باشد؛ فقط گروه گیرنده (<code dir="ltr">(...)</code>) نگذارید و اگر به گروه‌بندی نیاز دارید از <code dir="ltr">(?:...)</code> استفاده کنید. کش الگوهای مرتبط خودبه‌خود به‌روز می‌شود.
@@ -159,7 +171,7 @@ unregisterToken("q");
 |                                               <code dir="ltr">tokenize(pattern, options?)</code>                                               |                            الگو را به بخش‌های متن ثابت و توکن می‌شکند. فقط گزینه <code dir="ltr">{ mode }</code> می‌پذیرد.                             |
 |                                 <span dir="ltr"><code>clearCache()</code> / <code>getCacheSize()</code></span>                                 |                                            کش الگوهای کامپایل‌شده را پاک می‌کند یا اندازه‌اش را برمی‌گرداند.                                            |
 |                                                <code dir="ltr">registerToken(definition)</code>                                                |                                                  یک توکن سفارشی را در تمام عملیات موتور ثبت می‌کند.                                                  |
-|                                                 <code dir="ltr">unregisterToken(token)</code>                                                  |                   یک توکن سفارشی را حذف می‌کند (در صورت حذف <code dir="ltr">true</code> و اگر نباشد <code dir="ltr">false</code>).                   |
+|                                                 <code dir="ltr">unregisterToken(token)</code>                                                  |    یک توکن سفارشی را حذف می‌کند (<code dir="ltr">true</code> اگر حذف شود، <code dir="ltr">false</code> اگر نباشد؛ برای توکن‌های داخلی خطا می‌دهد).     |
 |                                                       <code dir="ltr">FormatError</code>                                                       |                                کلاس خطا با ویژگی‌های <code dir="ltr">.pattern</code> و <code dir="ltr">.token</code>.                                 |
 | <code dir="ltr">JALALI_MONTHS</code>، <code dir="ltr">GREGORIAN_MONTHS</code>، <code dir="ltr">SEASONS</code>، <code dir="ltr">WEEKDAYS</code> |                             دیکشنری‌های فقط‌خواندنی نام‌ها برای <code dir="ltr">"en"</code> و <code dir="ltr">"fa"</code>.                             |
 
@@ -167,14 +179,17 @@ unregisterToken("q");
 
 <div dir="rtl">
 
+زیرمسیرهای قابل ایمپورت: <code dir="ltr">persian-date-engine/compiler</code>، <code dir="ltr">/errors</code>، <code dir="ltr">/formatter</code>، <code dir="ltr">/names</code>، <code dir="ltr">/parser</code>، <code dir="ltr">/tokenizer</code>، <code dir="ltr">/tokens</code>، <code dir="ltr">/types</code> (فقط نوع‌ها) و <code dir="ltr">/validator</code>.
+
 ## مشارکت و حمایت
 
 شما می‌توانید از ادامه‌ی توسعه‌ی این پروژه با روش‌های زیر حمایت کنید:
 
-- مشارکت مستقیم در توسعه‌ی پروژه
-- افزودن مناسبت‌های جدید از طریق <span dir="ltr">Issue</span> یا <span dir="ltr">Pull Request</span>
-- گزارش باگ‌ها یا پیشنهاد قابلیت‌های جدید
-- دنبال کردن وب‌سایت و کانال‌های تلگرام کرفکر
+- مشارکت مستقیم در توسعه‌ی پروژه (تست، توکن یا مستندات)
+- گزارش باگ‌ها یا پیشنهاد قابلیت‌های جدید از طریق <span dir="ltr">Issue</span> یا <span dir="ltr">Pull Request</span>
+- دنبال کردن وب‌سایت و کانال تلگرام کرفکر
+
+مجوز: [<span dir="ltr">GPL-3.0-only</span>](LICENSE)
 
 </div>
 
